@@ -1,0 +1,8 @@
+{
+  "name": "pharmacies-garde-inam",
+  "version": "2.0.0",
+  "dependencies": {
+    "node-fetch": "^2.7.0",
+    "cheerio": "^1.0.0"
+  }
+}

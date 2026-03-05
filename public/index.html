@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Pharmacies de Garde — INAM Togo</title>
+<style>
+:root {
+  --green:#00925A; --green-dk:#006B42; --green-bg:#E6F5EE; --green-bd:#B3DEC8;
+  --gold:#C8890A;  --gold-bg:#FFF8E1;  --gold-bd:#FFD180;
+  --blue:#1565C0;  --blue-bg:#E3F2FD;  --blue-bd:#90CAF9;
+  --bg:#F4F8F6; --white:#FFFFFF; --border:#DDE8E2;
+  --text:#0D2418; --text2:#3A6B50; --text3:#82A893;
+  --shadow-sm:0 1px 4px rgba(0,80,40,0.08);
+  --radius:14px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  height:100%;background:var(--bg);color:var(--text);
+  font-family:'Barlow',sans-serif;overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:none;
+}
+
+/* ─── HEADER ─────────────────────────────── */
+#header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--white);border-bottom:2px solid var(--green-bd);
+  box-shadow:0 3px 16px rgba(0,100,60,0.11);
+}
+.hi{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1440px;margin:0 auto;}
+.hx{
+  width:50px;height:50px;flex-shrink:0;
+  background:var(--green-bg);border:1.5px solid var(--green-bd);border-radius:13px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.hx::before,.hx::after{content:'';position:absolute;background:var(--green);border-radius:3px;}
+.hx::before{width:10px;height:38px;} .hx::after{width:38px;height:10px;}
+.ht{flex:1;min-width:0;}
+.he{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green);opacity:.8;line-height:1;margin-bottom:1px;}
+.hm{font-family:'Barlow Condensed',sans-serif;font-size:clamp(20px,3.5vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1;color:var(--text);}
+.hm em{color:var(--green);font-style:normal;}
+.hw{font-size:clamp(11px,1.4vw,13px);font-weight:500;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;}
+.hc{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,3.5vw,40px);font-weight:700;color:var(--text);letter-spacing:.06em;line-height:1;}
+.hd{font-size:11px;color:var(--text2);font-weight:400;text-transform:capitalize;text-align:right;}
+.hs{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--green-bg);border:1px solid var(--green-bd);border-radius:20px;
+  padding:2px 10px;font-size:10px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--green-dk);
+}
+.hdot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ─── SCROLL ─────────────────────────────── */
+#so{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;}
+#si{will-change:transform;padding:14px 16px 28px;max-width:1440px;margin:0 auto;}
+
+/* ─── QUARTIER ───────────────────────────── */
+.qs{margin-bottom:16px;}
+.qt{display:flex;align-items:center;gap:8px;padding:6px 0;margin-bottom:8px;}
+.qp{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--qbg);border:1.5px solid var(--qbd);border-radius:8px;padding:5px 14px 5px 10px;
+}
+.qd{width:10px;height:10px;border-radius:50%;background:var(--qc);flex-shrink:0;}
+.qn{font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,1.8vw,16px);font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--qc);}
+.qk{font-size:10px;color:var(--text3);}
+.ql{flex:1;height:1px;background:linear-gradient(90deg,var(--qbd),transparent);}
+
+/* ─── CARDS ──────────────────────────────── */
+.pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;}
+.ph{
+  background:var(--white);border:1.5px solid var(--qbd);border-radius:var(--radius);
+  padding:11px 13px 9px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.ph::before{content:'';position:absolute;top:0;left:14px;right:14px;height:3px;border-radius:0 0 3px 3px;background:var(--qc);opacity:.65;}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.pw{flex:1;min-width:0;overflow:hidden;}
+.pn{font-family:'Barlow Condensed',sans-serif;font-size:clamp(14px,2vw,17px);font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--text);white-space:nowrap;display:inline-block;}
+.pt{font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,1.8vw,15px);font-weight:700;color:var(--qc);white-space:nowrap;flex-shrink:0;letter-spacing:.04em;}
+.pl{font-size:clamp(9px,1.2vw,11px);color:var(--text3);line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.it{font-family:'Barlow Condensed',sans-serif;font-size:clamp(8px,1vw,9.5px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--qbg);border:1px solid var(--qbd);color:var(--qc);white-space:nowrap;}
+.im{font-size:9px;color:var(--text3);font-style:italic;}
+.ni{font-size:9px;color:var(--text3);font-style:italic;}
+.ch{font-size:clamp(8px,1vw,9.5px);font-weight:500;padding:2px 7px;border-radius:20px;white-space:nowrap;}
+.ch.mob{background:var(--gold-bg);border:1px solid var(--gold-bd);color:var(--gold);}
+.ch.crd{background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue);}
+
+/* ─── FOOTER ─────────────────────────────── */
+#footer{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--white);border-top:1px solid var(--border);
+  padding:5px 20px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;font-size:10px;color:var(--text3);
+}
+.fl{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--green);text-transform:uppercase;}
+.fs{width:1px;height:12px;background:var(--border);}
+.fg{display:flex;align-items:center;gap:10px;}
+.fgi{display:flex;align-items:center;gap:4px;}
+.fgd{width:7px;height:7px;border-radius:50%;}
+.fr{display:flex;align-items:center;gap:6px;}
+.fn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;color:var(--text2);}
+
+/* ─── OVERLAY ────────────────────────────── */
+#ov{
+  position:fixed;inset:0;background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;gap:18px;transition:opacity .5s;
+}
+#ov.fade{opacity:0;} #ov.gone{display:none;}
+.ox{width:60px;height:60px;position:relative;animation:spin 2.5s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ox::before,.ox::after{content:'';position:absolute;background:var(--green);border-radius:3px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.ox::before{width:13px;height:54px;} .ox::after{width:54px;height:13px;}
+.ot{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--text);letter-spacing:.1em;text-transform:uppercase;}
+.os{font-size:12px;color:var(--text3);text-align:center;max-width:280px;}
+
+/* name marquee */
+@keyframes nameScroll{
+  0%,15%{transform:translateX(0);}
+  55%,70%{transform:translateX(var(--sd));}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+<body>
+
+<div id="ov">
+  <div class="ox"></div>
+  <div class="ot">Chargement…</div>
+  <div class="os" id="os">Récupération des données INAM…</div>
+</div>
+
+<header id="header">
+  <div class="hi">
+    <div class="hx"></div>
+    <div class="ht">
+      <div class="he">Institut National d'Assurance Maladie · Lomé, Togo</div>
+      <div class="hm">Pharmacies <em>de Garde</em></div>
+      <div class="hw" id="hw">Chargement…</div>
+    </div>
+    <div class="hr">
+      <div class="hc" id="hc">--:--</div>
+      <div class="hd" id="hd">…</div>
+      <div class="hs"><div class="hdot"></div><span id="hst">Chargement</span></div>
+    </div>
+  </div>
+</header>
+
+<div id="so"><div id="si"></div></div>
+
+<footer id="footer">
+  <span class="fl">INAM Togo</span>
+  <div class="fs"></div>
+  <span id="fsrc" style="font-size:10px;color:var(--text3)">inam.tg/pharmacies-de-garde</span>
+  <div class="fg">
+    <div class="fgi"><div class="fgd" style="background:var(--gold)"></div>Mobile Money</div>
+    <div class="fgi"><div class="fgd" style="background:var(--blue)"></div>Carte</div>
+    <div class="fgi"><div class="fgd" style="background:var(--green)"></div>Assurance</div>
+  </div>
+  <div class="fr">
+    <span>Prochaine MAJ :</span>
+    <span class="fn" id="fnxt">--:--</span>
+    <span>·</span><span id="flast">—</span>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+const PAL=[
+  {c:'#0277BD',bg:'#E1F5FE',bd:'#81D4FA'},
+  {c:'#00838F',bg:'#E0F7FA',bd:'#80DEEA'},
+  {c:'#2E7D32',bg:'#E8F5E9',bd:'#A5D6A7'},
+  {c:'#558B2F',bg:'#F1F8E9',bd:'#C5E1A5'},
+  {c:'#F57F17',bg:'#FFFDE7',bd:'#FFE082'},
+  {c:'#E65100',bg:'#FBE9E7',bd:'#FFAB91'},
+  {c:'#AD1457',bg:'#FCE4EC',bd:'#F48FB1'},
+  {c:'#6A1B9A',bg:'#F3E5F5',bd:'#CE93D8'},
+  {c:'#283593',bg:'#E8EAF6',bd:'#9FA8DA'},
+  {c:'#00695C',bg:'#E0F2F1',bd:'#80CBC4'},
+  {c:'#37474F',bg:'#ECEFF1',bd:'#B0BEC5'},
+  {c:'#4E342E',bg:'#EFEBE9',bd:'#BCAAA4'},
+];
+
+const FALLBACK={week:'Semaine du 02 au 09 Mars 2026',source:'données locales',pharmacies:[
+  {nom:'SATIS',quartier:'Agoè-Logopé',emplacement:'Près du CEG Koshigan, Rue de 50m',tel:'70 44 85 17',assurances:['INAM','GTA C2A','SUNU','GCA','GRAS SAVOYE'],paiement:['Espèces']},
+  {nom:'BEL AIR',quartier:'Assiganto',emplacement:"Non loin de Ramco et de l'hôtel Palm Beach",tel:'22 21 03 21',assurances:['INAM','ASCOMA','SANLAM','GRAS SAVOYE','SUNU'],paiement:['Espèces']},
+  {nom:'AGOE-NYIVE',quartier:'Agoè-Nyivé',emplacement:"À côté de l'église Catholique d'Agoè-Nyivé",tel:'91 61 02 62',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'DE LA VICTOIRE',quartier:'Avédji Wessomé',emplacement:'Bd Faure Gnassigbé, carrefour Limosine',tel:'70 45 74 92',assurances:['INAM','GRAS SAVOYE'],paiement:['Espèces']},
+  {nom:'SOLIDARITE',quartier:'Totsi',emplacement:"Rue Avedji-Limosine, près de l'UTB",tel:'96 80 09 76',assurances:['DOUMEVI'],paiement:['Espèces','Moov Money']},
+  {nom:'GROUPE C',quartier:'Agbalépédogan',emplacement:'Face clinique la Victoire, EPP Groupe C',tel:'99 98 20 87',assurances:['INAM','SUNU','GRAS SAVOYE'],paiement:['Espèces','Carte Visa']},
+  {nom:'DES ORCHIDEES',quartier:'Léo 2000',emplacement:'Agoè-Téléssou, Léo 2000',tel:'99 01 03 74',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'JAHNAP',quartier:'Djidjolé-Gakli',emplacement:"À côté de l'EPP Gakli, immeuble Favo",tel:'96 80 09 29',assurances:['INAM','SUNU','NSIA','OLEA','GRAS SAVOYE','DOUMEVI'],paiement:['Espèces','Carte Visa','Moov Money']},
+  {nom:'LUMIERE',quartier:'Agbalépédogan',emplacement:"Lossossime, près du Rond point de l'œuf",tel:'70 43 15 49',assurances:[],paiement:['Espèces']},
+  {nom:'CONFIANCE',quartier:'Agbalépédogan',emplacement:'Face GTA',tel:'70 15 78 46',assurances:[],paiement:['Espèces']},
+  {nom:'SHALOM',quartier:'Agoè-Cacaveli',emplacement:'Non loin de BKS, route Agoè-Adidogomé',tel:'70 49 96 51',assurances:['INAM','SANLAM','DOUMEVI','TRANS VIE'],paiement:['Espèces','Carte Visa','Moov Money','T-Money']},
+  {nom:'ELEMAWUSSI',quartier:'Adétikopé',emplacement:'Médina, Nationale N°1, avant PIA',tel:'92 34 06 80',assurances:['INAM','SUNU','OLEA','SANLAM'],paiement:['Espèces','T-Money','Moov Money']},
+  {nom:'ARC-EN-CIEL',quartier:'Agoè-Téléssou',emplacement:'À 50m du carrefour Margot',tel:'70 42 50 00',assurances:['INAM','SUNU','SANLAM','OLEA','GRAS SAVOYE'],paiement:['Espèces']},
+  {nom:'ELI-BERACA',quartier:'Adidogomé',emplacement:"Route d'Adidogomé, Immeuble SIKOVIC",tel:'99 91 13 42',assurances:['INAM','GTA C2A'],paiement:['Espèces']},
+  {nom:'BONTE',quartier:'Adidogomé-Wonyomé',emplacement:'Route de SEGBE, face station Sanol',tel:'96 80 09 00',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'AZUR',quartier:'Apédokoè-Gbomamé',emplacement:"Carrefour Obéna, près de l'église Pentecôte",tel:'90 49 44 56',assurances:[],paiement:['Espèces']},
+  {nom:'YEM-BLA',quartier:'Tokoin-Tamé',emplacement:'258, Av. Akéi, Face à la Résidence',tel:'90 88 98 72',assurances:['INAM','GTA C2A','OLEA','GRAS SAVOYE','SUNU','CNSS','ASCOMA','FIDELIA','GCA','NSIA','DOUMEVI','TRANS VIE'],paiement:['Espèces','Carte Visa','Moov Money']},
+  {nom:'BAH',quartier:'Hédzranawé',emplacement:'Bd Zio, Face EPP Hédzranawé',tel:'22 26 03 20',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'CITRUS',quartier:'Attiégou',emplacement:'Carrefour DVA, Grand contournement',tel:'70 44 59 24',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'ISIS',quartier:'Nukafu Gakpoto',emplacement:'Avenue Jean Paul II, près des rails',tel:'70 44 83 87',assurances:['INAM','SUNU','GTA C2A'],paiement:['Espèces','Moov Money','T-Money']},
+  {nom:'FRATERNITE',quartier:'Hédzranawé',emplacement:'Près de la clinique St Joseph',tel:'96 80 09 19',assurances:['SANLAM'],paiement:['Espèces']},
+  {nom:'APOTHEKA',quartier:'Kégué',emplacement:'Face Fédération Togolaise de Football',tel:'70 44 33 33',assurances:[],paiement:['Espèces']},
+  {nom:"TCHEP'SON",quartier:'Togblékopé',emplacement:'Face Terminal du Sahel',tel:'70 42 94 41',assurances:['INAM','SANLAM','SUNU'],paiement:['Espèces']},
+  {nom:'BON SAMARITAIN',quartier:'Bè',emplacement:"Bè Pa de Souza, Hôpital de Bè",tel:'22 21 45 30',assurances:[],paiement:['Espèces']},
+  {nom:'MAWULE',quartier:'Bè-Kpota',emplacement:"54 Bd de l'OTI, Rond point Gakpoto",tel:'70 45 91 86',assurances:[],paiement:['Espèces']},
+  {nom:'HANOUKOPE',quartier:'Nouvelle Marché',emplacement:'Av. Nouvelle Marché, Immeuble Radio Kanal FM',tel:'96 80 09 26',assurances:['INAM'],paiement:['Espèces']},
+  {nom:'FIDELIA',quartier:'Nouvelle Marché',emplacement:"Route d'Attiégou, près hôtel LE REFERENTIEL",tel:'96 80 09 18',assurances:[],paiement:['Espèces']},
+  {nom:'ADJOLOLO',quartier:'Nyekonakpoé',emplacement:'1319, Rue de la Charité, CMS Nyekonakpoé',tel:'97 93 86 59',assurances:[],paiement:['Espèces']},
+  {nom:'SIKA',quartier:'Djagblé',emplacement:'Hiheatro, 200m complexe La Persévérance',tel:'92 62 06 51',assurances:[],paiement:['Espèces']},
+  {nom:'SARAH',quartier:'Adakpamé',emplacement:'186, Boulevard Malfacassa',tel:'22 42 69 02',assurances:[],paiement:['Espèces']},
+  {nom:'PORT',quartier:'Port',emplacement:'Face Hôtel Sarakawa',tel:'70 41 54 53',assurances:[],paiement:['Espèces']},
+]};
+
+const KEY='pharma_v8';
+const RH=[0,6,12,18];
+
+function sc(d){try{localStorage.setItem(KEY,JSON.stringify({ts:Date.now(),data:d}));}catch(_){}}
+function lc(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(_){return null;}}
+
+function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mob(p){return(p.paiement||[]).some(x=>/moov|t-money|tmoney|mobile/i.test(x));}
+function crd(p){return(p.paiement||[]).some(x=>/visa|carte|card|ecobank|orabank/i.test(x));}
+
+function render(data){
+  const{week,pharmacies,source}=data;
+  document.getElementById('hw').textContent=week?week+' — Lomé, Togo':'Lomé, Togo';
+  document.getElementById('fsrc').textContent=source||'inam.tg';
+  document.getElementById('hst').textContent=(pharmacies.length||0)+' pharmacies';
+
+  const byQ=new Map();
+  for(const p of pharmacies){
+    const q=(p.quartier||'Autre').trim();
+    if(!byQ.has(q))byQ.set(q,[]);
+    byQ.get(q).push(p);
+  }
+
+  let html='',ci=0;
+  for(const[qrt,phs]of byQ){
+    const col=PAL[ci%PAL.length];ci++;
+    const cards=phs.map(p=>{
+      const shown=(p.assurances||[]).slice(0,5);
+      const extra=(p.assurances||[]).length-shown.length;
+      const ins=shown.length
+        ?shown.map(a=>`<span class="it">${e(a)}</span>`).join('')+(extra>0?`<span class="im"> +${extra}</span>`:'')
+        :`<span class="ni">Pas de tiers payant</span>`;
+      return`<div class="ph" style="--qc:${col.c};--qbg:${col.bg};--qbd:${col.bd}">
+        <div class="pr">
+          <div class="pw"><span class="pn">${e(p.nom)}</span></div>
+          <div class="pt">${e(p.tel)}</div>
+        </div>
+        ${p.emplacement?`<div class="pl">${e(p.emplacement)}</div>`:''}
+        <div class="pg">
+          ${ins}
+          ${mob(p)?'<span class="ch mob">📱 Mobile</span>':''}
+          ${crd(p)?'<span class="ch crd">💳 Carte</span>':''}
+        </div>
+      </div>`;
+    }).join('');
+    html+=`<div class="qs">
+      <div class="qt" style="--qc:${col.c};--qbg:${col.bg};--qbd:${col.bd}">
+        <div class="qp"><div class="qd"></div><span class="qn">${e(qrt)}</span></div>
+        <span class="qk">${phs.length} pharmacie${phs.length>1?'s':''}</span>
+        <div class="ql"></div>
+      </div>
+      <div class="pc">${cards}</div>
+    </div>`;
+  }
+  document.getElementById('si').innerHTML=html;
+  requestAnimationFrame(nameScroll);
+  const now=new Date();
+  document.getElementById('flast').textContent='MAJ : '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  resetScroll();
+}
+
+function nameScroll(){
+  document.querySelectorAll('.pw').forEach(w=>{
+    const s=w.querySelector('.pn');if(!s)return;
+    s.style.animation='none';
+    const ov=s.scrollWidth-w.clientWidth;
+    if(ov>6){
+      s.style.setProperty('--sd',`-${ov+10}px`);
+      const d=Math.max(3,ov/35)+2;
+      s.style.animation=`nameScroll ${d}s ease-in-out ${(Math.random()*3).toFixed(1)}s infinite`;
+    }
+  });
+}
+
+let rafId=null,sy=0,dir=1,paused=false;
+const SPD=0.7,PT=3500,PB=2000;
+function mxS(){const o=document.getElementById('so'),i=document.getElementById('si');return Math.max(0,i.scrollHeight-o.clientHeight);}
+function aTY(){document.getElementById('si').style.transform=`translateY(${-sy}px)`;}
+function resetScroll(){if(rafId)cancelAnimationFrame(rafId);sy=0;dir=1;paused=false;aTY();setTimeout(startScroll,PT);}
+function startScroll(){
+  if(rafId)cancelAnimationFrame(rafId);
+  function tick(){
+    if(!paused){
+      const mx=mxS();
+      if(mx>0){
+        sy+=SPD*dir;
+        if(sy>=mx){sy=mx;aTY();paused=true;setTimeout(()=>{dir=-1;paused=false;},PB);}
+        else if(sy<=0){sy=0;aTY();paused=true;setTimeout(()=>{dir=1;paused=false;},PT);}
+        else aTY();
+      }
+    }
+    rafId=requestAnimationFrame(tick);
+  }
+  rafId=requestAnimationFrame(tick);
+}
+
+function layout(){
+  const hh=document.getElementById('header').offsetHeight;
+  const fh=document.getElementById('footer').offsetHeight;
+  const o=document.getElementById('so');
+  o.style.paddingTop=hh+'px';o.style.paddingBottom=fh+'px';
+}
+
+function clock(){
+  const now=new Date();
+  document.getElementById('hc').textContent=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const ds=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('hd').textContent=ds[0].toUpperCase()+ds.slice(1);
+  const h=now.getHours(),nH=RH.find(r=>r>h)??RH[0];
+  const nd=new Date(now);if(nH<=h)nd.setDate(nd.getDate()+1);nd.setHours(nH,0,0,0);
+  const df=nd-now,dh=Math.floor(df/3600000),dm=Math.floor((df%3600000)/60000);
+  document.getElementById('fnxt').textContent=`${String(nH).padStart(2,'0')}:00 (${dh}h${String(dm).padStart(2,'0')}m)`;
+}
+
+async function fetchAPI(){
+  document.getElementById('os').textContent='Scraping inam.tg…';
+  try{
+    const r=await fetch('/api/pharmacies',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    if(!j.ok||!j.pharmacies?.length)throw new Error('Données vides');
+    return{week:j.week,pharmacies:j.pharmacies,source:'inam.tg (live)'};
+  }catch(ex){
+    console.warn('API:',ex.message);
+    return null;
+  }
+}
+
+async function load(force=false){
+  document.getElementById('hst').textContent='Mise à jour…';
+  if(!force){
+    const c=lc();
+    if(c&&(Date.now()-c.ts)<6*3600*1000){
+      render(c.data);hideOv();
+      document.getElementById('hst').textContent=c.data.pharmacies.length+' pharmacies';
+      fetchAPI().then(d=>{if(d){sc(d);render(d);}});
+      return;
+    }
+  }
+  const fresh=await fetchAPI();
+  if(fresh){sc(fresh);render(fresh);}
+  else{const c=lc();render(c?c.data:FALLBACK);}
+  hideOv();
+}
+
+function sched(){
+  const now=new Date(),h=now.getHours(),nH=RH.find(r=>r>h)??RH[0];
+  const nd=new Date(now);if(nH<=h)nd.setDate(nd.getDate()+1);nd.setHours(nH,0,0,0);
+  setTimeout(()=>{load(true);sched();},nd-now);
+}
+
+function hideOv(){
+  const o=document.getElementById('ov');
+  if(!o||o.classList.contains('gone'))return;
+  o.classList.add('fade');setTimeout(()=>o.classList.add('gone'),600);
+}
+
+['contextmenu','selectstart','dragstart','touchstart','touchend','touchmove',
+ 'mousedown','mouseup','mousemove','wheel','scroll','keydown','keyup','keypress']
+.forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+clock();setInterval(clock,30000);
+render(FALLBACK);hideOv();layout();
+window.addEventListener('resize',()=>{layout();nameScroll();});
+load();sched();
+</script>
+</body>
+</html>
